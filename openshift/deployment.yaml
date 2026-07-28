@@ -24,7 +24,7 @@ spec:
         - name: mirror
           # Este valor e apenas o inicial; o trigger acima substitui a imagem
           # automaticamente apos o primeiro build.
-          image: image-registry.openshift-image-registry.svc:5000/CHANGE_ME_NAMESPACE/mirror:latest
+          image: image-registry.openshift-image-registry.svc:5000/labcosia-dev/mirror:latest
           ports:
             - containerPort: 8080
               protocol: TCP
