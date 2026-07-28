@@ -1,0 +1,53 @@
+# A anotacao image.openshift.io/triggers faz o Deployment ser atualizado
+# automaticamente sempre que uma nova imagem for publicada na ImageStream
+# "mirror:latest" (ou seja, a cada novo `oc start-build`).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mirror
+  labels:
+    app: mirror
+  annotations:
+    image.openshift.io/triggers: >-
+      [{"from":{"kind":"ImageStreamTag","name":"mirror:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"mirror\")].image"}]
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mirror
+  template:
+    metadata:
+      labels:
+        app: mirror
+    spec:
+      containers:
+        - name: mirror
+          # Este valor e apenas o inicial; o trigger acima substitui a imagem
+          # automaticamente apos o primeiro build.
+          image: image-registry.openshift-image-registry.svc:5000/CHANGE_ME_NAMESPACE/mirror:latest
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: mirror-config
+                optional: true
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

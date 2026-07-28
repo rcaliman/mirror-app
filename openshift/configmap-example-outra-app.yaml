@@ -1,0 +1,14 @@
+# EXEMPLO: nao faz parte do deploy do mirror. Mostra como apontar a
+# aplicacao que voce quer inspecionar para o mirror, via ConfigMap dela.
+#
+# Dentro do cluster, o mirror fica acessivel em:
+#   http://mirror.<namespace-do-mirror>.svc.cluster.local:8080/<qualquer-caminho>
+#
+# Ajuste o nome da variavel de ambiente conforme o que a outra aplicacao
+# espera (ex.: DOWNSTREAM_URL, TARGET_URL, PAYMENT_SERVICE_URL, etc).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: minha-app-config
+data:
+  DOWNSTREAM_URL: "http://mirror.CHANGE_ME_NAMESPACE.svc.cluster.local:8080/"

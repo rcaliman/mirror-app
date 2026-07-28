@@ -1,0 +1,10 @@
+# Configuracao opcional da propria aplicacao mirror (ex.: nivel de log).
+# Referenciada via envFrom no deployment.yaml.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mirror-config
+  labels:
+    app: mirror
+data:
+  LOGGING_LEVEL_APP_MIRROR: INFO

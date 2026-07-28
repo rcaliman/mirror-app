@@ -1,0 +1,20 @@
+# Build binario: envia o codigo fonte local direto para o cluster, sem precisar
+# de um repositorio git remoto. Disparar com:
+#   oc start-build mirror --from-dir=. --follow
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: mirror
+  labels:
+    app: mirror
+spec:
+  source:
+    type: Binary
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Dockerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: mirror:latest

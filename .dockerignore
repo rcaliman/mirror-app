@@ -1,0 +1,8 @@
+target
+.git
+.vscode
+.mvn
+mvnw
+mvnw.cmd
+*.md
+openshift
